@@ -57,7 +57,7 @@
 1. **Check v2.0.0 Standard Structure**:
    ```
    .odd-kit/
-   ├── ODD-KIT-PROMPT-{{PROJECT}}.md
+   ├── ODD-KIT-PROMPT-{{PROJECT-NAME}}.md
    ├── .odd-kit-config
    ├── memory/
    │   ├── cells/tech/odd-kit-*-v200.md  (Rule 포함)
