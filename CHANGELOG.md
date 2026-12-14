@@ -21,6 +21,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - **Installer Lifecycle CLI**: Added `--verify`, `--uninstall [--purge-specs]`, `-y/--non-interactive`, `--name`, `--goal`, `--dir`, `--specs-dir`, `--source`, `--remote`, `--ref`, `--repo-url`, `--version`, and `--help`.
 - **English-First Global `README.md`**: Expanded with core problem framing (associative Memory Cell context network), 60-second Quickstart, end-to-end ORW walkthrough example, framework comparison, and synchronized Korean guide.
 - **Automated Clean-Directory E2E Test Suite (`scripts/test-e2e.sh`)**: Verifies local install, remote GitHub raw install, integrity verification, idempotent update preservation, clean uninstall, and clean reinstall.
+- **GitHub Actions Cross-Platform E2E CI (`.github/workflows/e2e.yml`)**: Runs `bash scripts/test-e2e.sh` across an `ubuntu-latest` + `macos-latest` matrix on pushes, pull requests, and manual dispatch.
+- **Codex CLI Integration Example (`examples/codex-agents-md/`)**: Drop-in `AGENTS.md` Turn-0/ORW bridge plus a complete sample `Order`, `WorkingLog`, `Report`, and atomic `Memory Cell` (`proxy-ip-trust-boundary-v1.md`).
 - **Release Notes Draft**: Added `docs/project/releases/v2.1.0-release-notes.md`.
 
 ## [v2.0.0] - 2026-01-04

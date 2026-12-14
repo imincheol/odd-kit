@@ -1,5 +1,6 @@
 # ODD Kit (v2.1.0)
 
+[![E2E Tests](https://github.com/imincheol/odd-kit/actions/workflows/e2e.yml/badge.svg)](https://github.com/imincheol/odd-kit/actions/workflows/e2e.yml)
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](./LICENSE)
 [![Platform](https://img.shields.io/badge/Platform-macOS%20%7C%20Linux-lightgrey.svg)](#1-quickstart-60-seconds)
 [![AI Agnostic](https://img.shields.io/badge/Agents-Codex%20%7C%20Claude%20%7C%20Gemini%20%7C%20Cursor-green.svg)](./AI-FRAMEWORKS.md)
@@ -76,6 +77,8 @@ Point your AI coding agent (`AGENTS.md`, `CLAUDE.md`, Cursor rules, or first cha
 Read `.odd-kit/ODD-KIT-PROMPT-<your-project>.md` completely, then run Turn-0 Bootstrap:
 check `.odd-kit/tasks/roadmap.md` and `.odd-kit/tasks/active/`, and propose our next Order.
 ```
+
+> **Codex CLI drop-in example**: See [`examples/codex-agents-md/`](./examples/codex-agents-md/README.md) for a ready-to-copy [`AGENTS.md`](./examples/codex-agents-md/AGENTS.md) and a complete sample `Order` → `WorkingLog` → `Report` → `Memory Cell` set.
 
 ---
 
