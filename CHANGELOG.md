@@ -5,6 +5,24 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [v2.1.0] - 2026-12-14
+### OSS Readiness & Installer Recovery
+#### Fixed
+- **Broken 404 Installer & Raw URLs**: Updated legacy `imincheol/odd-starter` raw GitHub URLs to `imincheol/odd-kit` and aligned template paths with the split `odd-kit-template/odd/` and `odd-kit-template/tool/setup/` directory structure across `README.md`, `odd-kit-template/tool/setup/install.sh`, `.odd-kit/setup/install.sh`, and `docs/project/specs/05-installer-mechanism-spec.md`.
+- **Renamed Template Reference**: Replaced missing `progress-template.md` fetch with `workinglog-template.md` and added missing template sync targets (`memory/template/history-template.md`, `memory/template/summary-template.md`, `history/README.md`).
+- **Silent HTTP 404 Failures**: Switched remote fetch from `curl -sL` to `curl -fsSL` with atomic temp-file writes and `set -euo pipefail`, preventing corrupted `"404: Not Found"` files.
+- **Cross-Platform Placeholder Substitution**: Replaced macOS-only `sed -i ''` with portable literal POSIX `awk` substitution (compatible with both macOS BSD and Linux GNU, safe against `&`/`|`/`\` in project goals).
+- **Idempotent Update Safety**: Enforced `FORCE_UPDATE=false` so re-running the installer preserves existing user-edited `tasks/roadmap.md`, `history/README.md`, and `docs/specs/README.md`.
+- **Piped Stdin Handling**: Interactive prompts now read from `/dev/tty` when available and degrade cleanly in non-interactive shells (`curl ... | bash`).
+- **Config & Doc Links**: Fixed invalid hyphenated shell variable names in `.odd-kit/.odd-kit-config`, normalized `{{PROJECT}}` placeholder typo in `ODD-KIT-MIGRATION-TEMPLATE.md`, and fixed broken `docs/specs/` & `docs/origin/` links in `README.md`.
+
+#### Added
+- **MIT License (`LICENSE`)** and **Contributor Guide (`CONTRIBUTING.md`)**.
+- **Installer Lifecycle CLI**: Added `--verify`, `--uninstall [--purge-specs]`, `-y/--non-interactive`, `--name`, `--goal`, `--dir`, `--specs-dir`, `--source`, `--remote`, `--ref`, `--repo-url`, `--version`, and `--help`.
+- **English-First Global `README.md`**: Expanded with core problem framing (associative Memory Cell context network), 60-second Quickstart, end-to-end ORW walkthrough example, framework comparison, and synchronized Korean guide.
+- **Automated Clean-Directory E2E Test Suite (`scripts/test-e2e.sh`)**: Verifies local install, remote GitHub raw install, integrity verification, idempotent update preservation, clean uninstall, and clean reinstall.
+- **Release Notes Draft**: Added `docs/project/releases/v2.1.0-release-notes.md`.
+
 ## [v2.0.0] - 2026-01-04
 ### 🎯 Major Rebrand: ODD Kit (Order-Driven Development Kit)
 - **Identity**: System renamed from `Prompt Kit` to **`ODD Kit`** (Order-Driven Development Kit).
